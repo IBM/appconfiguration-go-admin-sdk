@@ -22255,6 +22255,7 @@ var _ = Describe(`AppConfigurationV1`, func() {
 			model.ApprovalGroupName = core.StringPtr("AppConfiguration Approvers")
 			model.SmSecretID = core.StringPtr("63476562-d5b4-02ae-e966-528f8df457bb")
 			model.WorkflowURL = core.StringPtr("https://dev339579.service-now.com")
+			model.ApprovalGroups = []string{"AppConfiguration-Approvers"}
 			model.CrnMask = core.StringPtr("crn:v1:bluemix:public:apprapp:au-syd::::")
 			model.DefaultEmail = core.StringPtr("sai.kumar4@ibm.com")
 			model.ServiceEnvironment = core.StringPtr("production")
@@ -22437,6 +22438,7 @@ var _ = Describe(`AppConfigurationV1`, func() {
 			// Construct an instance of the model.
 			model := new(appconfigurationv1.WorkflowMetadataIBMServiceNowMetadata)
 			model.ApprovalExpiration = core.Int64Ptr(int64(7))
+			model.ApprovalGroups = []string{"AppConfiguration-Approvers"}
 			model.CrnMask = core.StringPtr("crn:v1:bluemix:public:apprapp:au-syd::::")
 			model.DefaultEmail = core.StringPtr("sai.kumar4@ibm.com")
 			model.ServiceEnvironment = core.StringPtr("production")

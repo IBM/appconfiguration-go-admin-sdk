@@ -15,7 +15,7 @@
  */
 
 /*
- * IBM OpenAPI SDK Code Generator Version: 3.117.1-c28a0a4f-20260924-094841
+ * IBM OpenAPI SDK Code Generator Version: 3.117.3-3e91ab11-20261028-182643
  */
 
 // Package appconfigurationv1 : Operations and models for the AppConfigurationV1 service
@@ -15623,6 +15623,9 @@ type WorkflowMetadata struct {
 	// ServiceNow instance URL.
 	WorkflowURL *string `json:"workflow_url,omitempty"`
 
+	// List of ServiceNow approval groups that are added to the change request.
+	ApprovalGroups []string `json:"approval_groups,omitempty"`
+
 	// CRN mask for the service.
 	CrnMask *string `json:"crn_mask,omitempty"`
 
@@ -15671,6 +15674,11 @@ func UnmarshalWorkflowMetadata(m map[string]json.RawMessage, result interface{})
 	err = core.UnmarshalPrimitive(m, "workflow_url", &obj.WorkflowURL)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "workflow_url-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "approval_groups", &obj.ApprovalGroups)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "approval_groups-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "crn_mask", &obj.CrnMask)
@@ -16312,6 +16320,9 @@ type WorkflowMetadataIBMServiceNowMetadata struct {
 	// Approval expiration time in days.
 	ApprovalExpiration *int64 `json:"approval_expiration" validate:"required"`
 
+	// List of ServiceNow approval groups that are added to the change request.
+	ApprovalGroups []string `json:"approval_groups,omitempty"`
+
 	// CRN mask for the service.
 	CrnMask *string `json:"crn_mask" validate:"required"`
 
@@ -16356,6 +16367,11 @@ func UnmarshalWorkflowMetadataIBMServiceNowMetadata(m map[string]json.RawMessage
 	err = core.UnmarshalPrimitive(m, "approval_expiration", &obj.ApprovalExpiration)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "approval_expiration-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "approval_groups", &obj.ApprovalGroups)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "approval_groups-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "crn_mask", &obj.CrnMask)
